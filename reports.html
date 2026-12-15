@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports · Investment Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .table-link { color: var(--accent); font-weight: 500; }
+    .table-link:hover { text-decoration: underline; }
+    .empty-row { text-align:center; color:var(--text-muted); padding:36px !important; }
+  </style>
+</head>
+<body>
+<div class="page-container">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">AI</div>
+      <div class="logo-text"><h2>InvestAI</h2><p>Intelligence Platform</p></div>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link">
+        <span class="nav-icon">◈</span><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="startup_profile.html" class="nav-link">
+        <span class="nav-icon">◎</span><span>Startups</span></a></li>
+      <li class="nav-item"><a href="reports.html" class="nav-link active">
+        <span class="nav-icon">◧</span><span>Reports</span></a></li>
+      <li class="nav-item"><a href="settings.html" class="nav-link">
+        <span class="nav-icon">◉</span><span>Settings</span></a></li>
+    </ul>
+    <div class="logout-section">
+      <button class="logout-btn" onclick="logout()">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h3 style="font-size:15px;font-weight:600;">Reports</h3>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar" data-user-initials>?</div>
+        <div class="user-info">
+          <h4 data-user-name>Loading…</h4>
+          <p data-user-role></p>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="page-header">
+        <div>
+          <h1>Reports &amp; Insights</h1>
+          <p>All completed analyses — download or remove individual reports.</p>
+        </div>
+      </div>
+
+      <!-- Report type info cards -->
+      <div class="report-grid" style="margin-bottom:24px;">
+        <div class="report-card">
+          <div class="report-icon">◎</div>
+          <h3>Startup Evaluation</h3>
+          <p>Team strength, traction, stage and growth rate scoring.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">↑</div>
+          <h3>Market Analysis</h3>
+          <p>Industry growth outlook from the built-in market data table.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">⊞</div>
+          <h3>Competitor Analysis</h3>
+          <p>Named competitors + same-industry peers in the database.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">!</div>
+          <h3>Risk Assessment</h3>
+          <p>Aggregates the first three agents to produce a risk index.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">★</div>
+          <h3>AI Recommendation</h3>
+          <p>Weighted formula → Invest / Monitor / Avoid verdict.</p>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">↓</div>
+          <h3>Download Reports</h3>
+          <p>Each analysis is available as a plain-text file from the table below.</p>
+        </div>
+      </div>
+
+      <!-- How scoring works -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header"><h3>How Scores Are Calculated</h3></div>
+        <p style="color:var(--text-muted);font-size:13px;line-height:1.75;margin-bottom:12px;">
+          All scores are <strong style="color:var(--text);">deterministic</strong> — the same startup
+          data always produces the same numbers. No randomness is involved.
+          The LLM (if configured) is used only to write the summary text, never the numbers.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+          <div class="detail-box">
+            <p>Startup Score</p>
+            <h4 style="font-size:12px;font-weight:400;color:var(--text-muted);margin-top:4px;">
+              Growth rate · employees · stage · revenue · funding
+            </h4>
+          </div>
+          <div class="detail-box">
+            <p>Market Score</p>
+            <h4 style="font-size:12px;font-weight:400;color:var(--text-muted);margin-top:4px;">
+              Industry lookup table · growth vs. market rate
+            </h4>
+          </div>
+          <div class="detail-box">
+            <p>Final Score Formula</p>
+            <h4 style="font-size:12px;font-weight:400;color:var(--text-muted);margin-top:4px;">
+              0.30×startup + 0.25×market + 0.20×competitor + 0.25×(100−risk)
+            </h4>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live analyses table -->
+      <div class="card">
+        <div class="card-header">
+          <h3>All Analyses</h3>
+          <span id="analysis-count" style="color:var(--text-muted);font-size:12px;"></span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Startup</th>
+                <th>Industry</th>
+                <th>Date</th>
+                <th>Score</th>
+                <th>Risk</th>
+                <th>Verdict</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body">
+              <tr><td colspan="7" class="empty-row">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

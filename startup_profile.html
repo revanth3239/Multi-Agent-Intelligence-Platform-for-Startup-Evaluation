@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Profile · Investment Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page-container">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">AI</div>
+      <div class="logo-text"><h2>InvestAI</h2><p>Intelligence Platform</p></div>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link">
+        <span class="nav-icon">◈</span><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="startup_profile.html" class="nav-link active">
+        <span class="nav-icon">◎</span><span>Startups</span></a></li>
+      <li class="nav-item"><a href="reports.html" class="nav-link">
+        <span class="nav-icon">◧</span><span>Reports</span></a></li>
+      <li class="nav-item"><a href="settings.html" class="nav-link">
+        <span class="nav-icon">◉</span><span>Settings</span></a></li>
+    </ul>
+    <div class="logout-section">
+      <button class="logout-btn" onclick="logout()">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="startup-switcher">
+        <label>Viewing:</label>
+        <select id="startup-switcher"></select>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar" data-user-initials>?</div>
+        <div class="user-info">
+          <h4 data-user-name>Loading…</h4>
+          <p data-user-role></p>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div id="profile-error" class="form-error" style="display:none;margin-bottom:16px;"></div>
+
+      <!-- COMPANY HEADER -->
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+          <div class="company-header">
+            <div class="company-logo" id="company-initial">?</div>
+            <div class="company-info">
+              <h2 id="company-name">Loading…</h2>
+              <p id="company-subtitle"></p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="score-circle" id="score-circle">
+              <h2 id="score-value">—</h2>
+              <span>Score</span>
+            </div>
+            <button id="run-analysis-btn" class="primary-btn">▶ Run AI Analysis</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress / error -->
+      <div id="analysis-progress" class="info-banner" style="display:none;margin-bottom:14px;">
+        ⏳ Running five agents… this takes 1–2 seconds without an LLM key.
+      </div>
+      <div id="analysis-error" class="form-error" style="display:none;margin-bottom:14px;"></div>
+
+      <!-- OVERVIEW -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header"><h3>Company Overview</h3></div>
+        <div class="detail-grid">
+          <div class="detail-box"><p>Founded</p>    <h4 id="info-founded">—</h4></div>
+          <div class="detail-box"><p>Founder</p>    <h4 id="info-founder">—</h4></div>
+          <div class="detail-box"><p>Industry</p>   <h4 id="info-industry">—</h4></div>
+          <div class="detail-box"><p>Funding</p>    <h4 id="info-funding">—</h4></div>
+          <div class="detail-box"><p>Employees</p>  <h4 id="info-employees">—</h4></div>
+          <div class="detail-box"><p>Stage</p>      <h4 id="info-stage">—</h4></div>
+          <div class="detail-box"><p>Revenue</p>    <h4 id="info-revenue">—</h4></div>
+          <div class="detail-box"><p>Growth Rate</p><h4 id="info-growth">—</h4></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+          <div>
+            <p style="color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;">Description</p>
+            <p id="info-description" style="font-size:13px;line-height:1.7;color:var(--text);">—</p>
+          </div>
+          <div>
+            <p style="color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;">Known Competitors</p>
+            <p id="info-competitors" style="font-size:13px;line-height:1.7;color:var(--text);">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NO ANALYSIS YET -->
+      <div id="no-analysis-msg" style="color:var(--text-muted);font-size:13px;padding:8px 0 20px;">
+        No analysis yet — click <strong style="color:var(--text);">▶ Run AI Analysis</strong> above.
+      </div>
+
+      <!-- ANALYSIS RESULTS -->
+      <div id="analysis-section" style="display:none;">
+
+        <div class="grid-2" style="margin-bottom:16px;">
+
+          <div class="card" id="agent-startup">
+            <div class="card-header">
+              <h3>Startup Evaluation</h3>
+              <span class="agent-score"></span>
+            </div>
+            <p class="agent-summary" style="color:var(--text-muted);font-size:13px;line-height:1.7;">—</p>
+            <div class="agent-score-row">
+              <span style="color:var(--text-muted);font-size:12px;">Score</span>
+              <span class="agent-score-num" style="color:var(--text);">—</span>
+            </div>
+          </div>
+
+          <div class="card" id="agent-market">
+            <div class="card-header">
+              <h3>Market Analysis</h3>
+              <span class="agent-score"></span>
+            </div>
+            <p class="agent-summary" style="color:var(--text-muted);font-size:13px;line-height:1.7;">—</p>
+            <div class="agent-score-row">
+              <span style="color:var(--text-muted);font-size:12px;">Score</span>
+              <span class="agent-score-num" style="color:var(--text);">—</span>
+            </div>
+          </div>
+
+          <div class="card" id="agent-competitor">
+            <div class="card-header">
+              <h3>Competitor Analysis</h3>
+              <span class="agent-score"></span>
+            </div>
+            <p class="agent-summary" style="color:var(--text-muted);font-size:13px;line-height:1.7;">—</p>
+            <div class="agent-score-row">
+              <span style="color:var(--text-muted);font-size:12px;">Score</span>
+              <span class="agent-score-num" style="color:var(--text);">—</span>
+            </div>
+          </div>
+
+          <div class="card" id="agent-risk">
+            <div class="card-header">
+              <h3>Risk Assessment</h3>
+              <span class="agent-score"></span>
+            </div>
+            <p class="agent-summary" style="color:var(--text-muted);font-size:13px;line-height:1.7;">—</p>
+            <div class="agent-score-row">
+              <span style="color:var(--text-muted);font-size:12px;">Risk Index</span>
+              <span class="agent-score-num" style="color:var(--text);">—</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RECOMMENDATION -->
+        <div class="card">
+          <div class="card-header">
+            <h3>AI Investment Recommendation</h3>
+            <span id="analysis-date" style="color:var(--text-muted);font-size:12px;"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;">
+            <h2 id="rec-label" class="recommendation-label">—</h2>
+            <div id="rec-risk"></div>
+          </div>
+          <p id="rec-summary" style="color:var(--text-muted);font-size:13px;line-height:1.75;"></p>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/startup_profile.js"></script>
+</body>
+</html>

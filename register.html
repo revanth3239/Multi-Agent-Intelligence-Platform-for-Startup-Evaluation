@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register · Investment Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-page">
+
+  <div class="login-left">
+    <div class="login-content">
+
+      <div class="login-brand">
+        <div class="logo-icon">AI</div>
+        <h2>Investment Intelligence</h2>
+      </div>
+
+      <h1 class="hero-title">
+        Join the platform.<br>
+        <span>Invest smarter.</span>
+      </h1>
+
+      <p class="hero-description">
+        Create your account and start evaluating startups
+        with our five-agent AI analysis engine instantly.
+      </p>
+
+      <div class="feature-list">
+        <div class="feature-item"><div class="feature-check">✓</div>Free to use</div>
+        <div class="feature-item"><div class="feature-check">✓</div>12 sample startups included</div>
+        <div class="feature-item"><div class="feature-check">✓</div>Live multi-agent analysis</div>
+        <div class="feature-item"><div class="feature-check">✓</div>Downloadable text reports</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+
+      <h2>Create account</h2>
+      <p class="login-subtitle">Get started in seconds.</p>
+
+      <div id="register-error" class="form-error" style="display:none;margin-bottom:16px;"></div>
+
+      <form id="register-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input id="reg-first-name" type="text" class="form-control" placeholder="First" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input id="reg-last-name" type="text" class="form-control" placeholder="Last" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input id="reg-email" type="email" class="form-control"
+                 placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password <span style="color:var(--text-muted);text-transform:none;">(min. 6 chars)</span></label>
+          <input id="reg-password" type="password" class="form-control"
+                 placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input id="reg-confirm" type="password" class="form-control"
+                 placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="primary-btn">Create Account</button>
+      </form>
+
+      <p class="signup-text">
+        Already registered? <a href="/login.html">Sign in</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

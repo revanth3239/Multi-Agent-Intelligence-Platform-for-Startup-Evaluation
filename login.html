@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login · Investment Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="login-page">
+
+  <div class="login-left">
+    <div class="login-content">
+
+      <div class="login-brand">
+        <div class="logo-icon">AI</div>
+        <h2>Investment Intelligence</h2>
+      </div>
+
+      <h1 class="hero-title">
+        Smarter Decisions.<br>
+        <span>Multi-Agent AI.</span>
+      </h1>
+
+      <p class="hero-description">
+        Five specialised agents analyse every startup across team, market,
+        competition, risk and opportunity — then reach a consensus recommendation.
+      </p>
+
+      <div class="feature-list">
+        <div class="feature-item"><div class="feature-check">✓</div>Deterministic scoring engine</div>
+        <div class="feature-item"><div class="feature-check">✓</div>Shared world-state pipeline</div>
+        <div class="feature-item"><div class="feature-check">✓</div>Invest / Monitor / Avoid verdict</div>
+        <div class="feature-item"><div class="feature-check">✓</div>Downloadable analysis reports</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-box">
+
+      <h2>Welcome back</h2>
+      <p class="login-subtitle">Sign in to your dashboard.</p>
+
+      <div id="login-error" class="form-error" style="display:none;margin-bottom:16px;"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input id="login-email" type="email" class="form-control"
+                 placeholder="you@example.com" required>
+        </div>
+
+        <div class="password-row">
+          <span>Password</span>
+        </div>
+        <div class="form-group">
+          <input id="login-password" type="password" class="form-control"
+                 placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="primary-btn">Sign in</button>
+      </form>
+
+      <p class="signup-text">
+        No account? <a href="/register.html">Create one</a>
+      </p>
+
+      <p style="text-align:center;margin-top:18px;font-size:11px;color:var(--text-muted);">
+        Demo · demo@investai.com / demo123
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

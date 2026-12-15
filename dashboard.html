@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Investment Intelligence</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page-container">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">AI</div>
+      <div class="logo-text"><h2>InvestAI</h2><p>Intelligence Platform</p></div>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link active">
+        <span class="nav-icon">◈</span><span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="startup_profile.html" class="nav-link">
+        <span class="nav-icon">◎</span><span>Startups</span></a></li>
+      <li class="nav-item"><a href="reports.html" class="nav-link">
+        <span class="nav-icon">◧</span><span>Reports</span></a></li>
+      <li class="nav-item"><a href="settings.html" class="nav-link">
+        <span class="nav-icon">◉</span><span>Settings</span></a></li>
+    </ul>
+    <div class="logout-section">
+      <button class="logout-btn" onclick="logout()">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="dashboard-search" type="text" placeholder="Search startups…">
+      </div>
+      <div class="top-actions">
+        <div class="user-profile">
+          <div class="user-avatar" data-user-initials>?</div>
+          <div class="user-info">
+            <h4 data-user-name>Loading…</h4>
+            <p data-user-role></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Your investment intelligence overview.</p>
+        </div>
+        <button id="add-startup-btn" class="primary-btn">+ Add Startup</button>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top"><p>Total Startups</p><div class="stat-icon">◎</div></div>
+          <h3 id="stat-total">—</h3>
+          <span class="trend-up">in database</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><p>Opportunities</p><div class="stat-icon">↑</div></div>
+          <h3 id="stat-opportunities">—</h3>
+          <span class="trend-up">recommended Invest</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><p>High Potential</p><div class="stat-icon">★</div></div>
+          <h3 id="stat-potential">—</h3>
+          <span class="trend-up">score ≥ 80</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><p>Risk Alerts</p><div class="stat-icon">!</div></div>
+          <h3 id="stat-risk">—</h3>
+          <span class="trend-down">High risk flagged</span>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3>Funding by Startup</h3></div>
+          <div style="height:230px;position:relative;">
+            <canvas id="funding-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Industry Distribution</h3></div>
+          <div id="industry-grid" class="detail-grid" style="grid-template-columns:repeat(2,1fr);">
+          </div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <h3>All Startups</h3>
+          <a href="startup_profile.html">Open profile →</a>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th><th>Industry</th><th>Funding</th>
+                <th>Score</th><th>Risk</th><th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="startup-table-body">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:28px;">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ADD STARTUP MODAL -->
+<div id="add-modal" class="modal-overlay">
+  <div class="modal-box">
+    <button id="modal-close" class="modal-close">✕</button>
+    <h3>Add New Startup</h3>
+    <div id="add-error" class="form-error" style="display:none;margin-bottom:14px;"></div>
+    <form id="add-startup-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Startup Name *</label>
+          <input name="name" type="text" class="form-control" placeholder="e.g. TechNova" required>
+        </div>
+        <div class="form-group">
+          <label>Industry *</label>
+          <input name="industry" type="text" class="form-control" placeholder="e.g. FinTech" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Founder</label>
+          <input name="founder" type="text" class="form-control" placeholder="Founder name">
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input name="location" type="text" class="form-control" placeholder="City, Country">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Founded Year</label>
+          <input name="founded_year" type="number" class="form-control" placeholder="2022">
+        </div>
+        <div class="form-group">
+          <label>Stage</label>
+          <select name="stage" class="form-control">
+            <option value="Pre-Seed">Pre-Seed</option>
+            <option value="Seed" selected>Seed</option>
+            <option value="Series A">Series A</option>
+            <option value="Series B">Series B</option>
+            <option value="Series C">Series C</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Funding ($)</label>
+          <input name="funding" type="number" class="form-control" placeholder="5000000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Employees</label>
+          <input name="employees" type="number" class="form-control" placeholder="50" min="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Annual Revenue ($)</label>
+          <input name="revenue" type="number" class="form-control" placeholder="1000000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Growth Rate (%)</label>
+          <input name="growth_rate" type="number" class="form-control" placeholder="40" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" class="form-control" rows="2" placeholder="What does this startup do?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Competitors <span style="color:var(--text-muted);text-transform:none;">(comma-separated)</span></label>
+        <input name="competitors" type="text" class="form-control" placeholder="Competitor A, Competitor B">
+      </div>
+      <button type="submit" class="primary-btn" style="width:100%;">Add Startup</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous"></script>
+<script src="js/common.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
