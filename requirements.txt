@@ -1,6 +1,7 @@
-flask>=3.0
-python-dotenv>=1.0
-werkzeug>=3.0
-google-generativeai>=0.5
-reportlab>=4.0
-pytest>=7.0
+flask
+flask-sqlalchemy
+flask-login
+python-dotenv
+reportlab
+google-generativeai
+pytest
